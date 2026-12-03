@@ -32,6 +32,9 @@
         "symfony/css-selector": "^6.4.3 || ^7.0.3 || ^8.0",
         "tijsverkoyen/css-to-inline-styles": "^2.4"
     },
+    "suggest": {
+        "ismailnakkar/laravel-mail-frame": "Lays a Content out in the app's mail frame from the Template (^0.8.0)"
+    },
     "autoload": {
         "psr-4": {
             "MailContent\\": "src/"

@@ -24,6 +24,10 @@ A package builds a `MailContent\Content` for every mail it sends, then hands it 
 [laravel-mail-frame](https://github.com/ismailnakkar/laravel-mail-frame), `content()` lays the whole mail out and your
 template picks the tone:
 
+```bash
+composer require ismailnakkar/laravel-mail-frame
+```
+
 ```php
 use Illuminate\Notifications\Messages\MailMessage;
 use MailContent\Content;
