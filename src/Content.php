@@ -8,13 +8,12 @@ use MailContent\Blocks\Block;
 use UnitEnum;
 
 /**
- * What a package mail says, before any layout: what a Template builds the message from. Every string is plain text in
- * the mail's locale, never markup: a payer's reply, a plan label or a member's name can hold _, *, [..](..) or < >, so a
+ * What a package mail says, before any layout. Every string is plain text in the mail's locale, never markup: a
  * template escapes it.
  */
 final readonly class Content
 {
-    /** @var list<Block> the body, in print order: never a null, so a template sees real blocks alone */
+    /** @var list<Block> the body, in print order */
     public array $blocks;
 
     /**

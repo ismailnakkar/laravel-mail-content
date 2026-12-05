@@ -10,7 +10,6 @@ final readonly class Links implements Block
     /** @param  list<Link>  $links */
     public function __construct(public array $links) {}
 
-    /** @return list<string> "text: url" per link */
     public function lines(): array
     {
         return array_map(static fn (Link $link): string => "{$link->text}: {$link->url}", $this->links);
