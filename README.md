@@ -49,9 +49,9 @@ Name it in each package's config, such as `'template' => SiteTemplate::class` un
 `config/withdrawals.php`. To build the message any other way, read `$content->blocks` in order with `instanceof`, print
 the `lines()` of a block you have no layout for, and escape every text (see Escaping).
 
-The template is resolved from the container on every send, and `build()` is called in the mail's locale. `$notifiable` is who the mail is
-for: the member, even when the mail goes to a routed address (such as the new address on an email change confirmation),
-or for a staff alert the staff notifiable.
+The template is resolved from the container on every send, and `build()` is called in the mail's locale. `$notifiable`
+is who the mail is for: the member, even when the mail goes to a routed address (such as the new address on an email
+change confirmation), or for a staff alert the staff notifiable.
 
 While the config names no template, a package uses `MailContent\PlainTemplate`: Laravel's own notification layout. The
 heading is the line Laravel prints large, the greeting the first line, the first button the action, a `LinkedLine` a
