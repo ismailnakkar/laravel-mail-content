@@ -32,7 +32,7 @@
         "tijsverkoyen/css-to-inline-styles": "^2.4"
     },
     "suggest": {
-        "ismailnakkar/laravel-mail-frame": "Lays a Content out in the app's mail frame from the Template (^0.9.0)"
+        "ismailnakkar/laravel-mail-frame": "Lays a Content out in the app's mail frame from the Template"
     },
     "autoload": {
         "psr-4": {
