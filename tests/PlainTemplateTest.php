@@ -6,7 +6,6 @@ namespace MailContent\Tests;
 
 use Illuminate\Mail\Markdown;
 use Illuminate\Notifications\Messages\MailMessage;
-use MailContent\Audience;
 use MailContent\Blocks\Block;
 use MailContent\Blocks\Bullets;
 use MailContent\Blocks\Button;
@@ -136,7 +135,7 @@ final class PlainTemplateTest extends TestCase
     /** @param  list<Block>  $blocks */
     private function build(array $blocks, string $heading = 'Heading', ?string $greeting = null, bool $error = false): MailMessage
     {
-        $content = new Content(Alert::failed, Audience::staff, 'Subject', $heading, $blocks, $greeting, error: $error);
+        $content = new Content(Alert::failed, 'Subject', $heading, $blocks, $greeting, error: $error);
 
         return new PlainTemplate()->build($content, new class {});
     }

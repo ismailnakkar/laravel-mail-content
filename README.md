@@ -4,9 +4,9 @@ The shared contract for package mail: what a mail says, as ordered plain-text bl
 every package's mail out with. Interfaces and value objects only, plus a default template: no service provider, config,
 views or translations.
 
-Stable: from 1.0 it grows only by addition. A template prints the `lines()` of a block it has no layout for, so a new
-block type may come in a 1.x minor and older templates still print it. A new `Template` method or `Audience` case is
-still a break and waits for a major.
+Stable: within a major it grows only by addition. A template prints the `lines()` of a block it has no layout for, so a
+new block type may come in a minor and older templates still print it. A new `Template` or `Mail` method, or
+`Audience` case, is still a break and waits for a major.
 
 ## Install
 
@@ -72,14 +72,15 @@ print `before` escaped, then the link as an anchor whose text and `href` you esc
 
 | Property    | Type          | Meaning                                                                                         |
 |-------------|---------------|-------------------------------------------------------------------------------------------------|
-| `mail`      | `UnitEnum`    | Which mail this is: the sending package's own case, such as `Withdrawals\Enums\Alert::failed`.  |
-| `audience`  | `Audience`    | `Audience::member` or `Audience::staff`.                                                        |
+| `mail`      | `Mail`        | Which mail this is: the sending package's own case, such as `Withdrawals\Enums\Alert::failed`.  |
 | `subject`   | `string`      | The subject line.                                                                               |
 | `heading`   | `string`      | The title of the mail.                                                                          |
 | `blocks`    | `list<Block>` | The body, in print order. A `null` block passed in is left out, so this list holds no `null`.   |
 | `greeting`  | `?string`     | The package's greeting, such as `Hi Sam,`. Your template may word its own.                      |
 | `preheader` | `?string`     | The inbox preview. `null` lets the client take the first line.                                  |
 | `error`     | `bool`        | Something failed and its reader has to act.                                                     |
+
+`$content->mail->audience()` says who the mail is for, `Audience::member` or `Audience::staff`.
 
 `$content->withBlocks($blocks)` returns the same mail with another body, every other field kept and a `null` block left
 out as in the constructor. A template that adds, drops or reorders a package's blocks builds its `Content` with it, so
@@ -105,13 +106,31 @@ the link where its grammar wants: `new LinkedLine(__('If not, :link now.'), new 
 text. Translate the sentence without a `link` replacement, so `:link` stays in it.
 
 `Facts` drops a row whose value is blank and puts every value on one line. Its rows are a list, never `label => value`:
-two rows may share a label. A sending package builds a mail's content like this, one block per line, with `null`
-for a block it leaves out:
+two rows may share a label.
+
+A sending package names its mails in its own enum, which implements `MailContent\Mail` and says who each mail is for.
+Only an enum can implement it:
+
+```php
+use MailContent\Audience;
+use MailContent\Mail;
+
+enum Alert implements Mail
+{
+    case failed;
+
+    public function audience(): Audience
+    {
+        return Audience::staff;
+    }
+}
+```
+
+It builds a mail's content like this, one block per line, with `null` for a block it leaves out:
 
 ```php
 new Content(
     mail: Alert::failed,
-    audience: Audience::staff,
     subject: 'Withdrawal #42 failed',
     heading: 'A withdrawal failed',
     blocks: [
@@ -130,6 +149,18 @@ Nothing to set up: the package has no provider, config or database. `PlainTempla
 `HtmlString`s of character references, so a test compares `html_entity_decode((string)$line)`.
 
 ## Upgrading
+
+### From 1.3
+
+A template that read `$content->audience` asks the mail: `$content->mail->audience()`.
+
+A package that sends mail:
+
+- Its mail enum implements `MailContent\Mail`: an `audience(): Audience` method saying who each case goes to, the
+  value it passed as `audience:` (see The contract).
+- `new Content(...)` takes no `audience` argument and has no `audience` property: drop `audience:`. Code that passed the arguments in order drops the
+  second one.
+- It requires `^2.0`.
 
 ### From 1.2
 

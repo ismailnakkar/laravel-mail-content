@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace MailContent\Tests;
 
-use MailContent\Audience;
 use MailContent\Blocks\Block;
 use MailContent\Blocks\Button;
 use MailContent\Blocks\Line;
@@ -37,7 +36,6 @@ final class ContentTest extends TestCase
         $original = new Line('Original');
         $content = new Content(
             mail: Alert::failed,
-            audience: Audience::staff,
             subject: 'Subject',
             heading: 'Heading',
             blocks: [$original],
@@ -63,6 +61,6 @@ final class ContentTest extends TestCase
     /** @param  list<?Block>  $blocks */
     private function content(array $blocks): Content
     {
-        return new Content(Alert::failed, Audience::staff, 'Subject', 'Heading', $blocks);
+        return new Content(Alert::failed, 'Subject', 'Heading', $blocks);
     }
 }
