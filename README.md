@@ -10,8 +10,8 @@ new block type may come in a minor and older templates still print it. A new `Te
 
 ## Install
 
-Needs PHP 8.4+ and Laravel 13. The packages that send mail require it; an app that writes its own template uses its
-classes, so it requires it too:
+Needs PHP 8.4+ and Laravel 13.10+. The packages that send mail require it; an app that writes its own template uses
+its classes, so it requires it too:
 
 ```bash
 composer require ismailnakkar/laravel-mail-content
@@ -149,6 +149,10 @@ Nothing to set up: the package has no provider, config or database. `PlainTempla
 `HtmlString`s of character references, so a test compares `html_entity_decode((string)$line)`.
 
 ## Upgrading
+
+### From 2.0
+
+Nothing to change in code. 2.1 requires Laravel 13.10 or newer.
 
 ### From 1.3
 
